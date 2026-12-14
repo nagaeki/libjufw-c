@@ -24,3 +24,10 @@ The compiled library uses one aggregate translation unit,
 `src/jufw_impl.c`, which defines `JUFW_IMPLEMENTATION` and includes the umbrella
 header. `<jufw/jufw.h>` includes the component headers. Declaration-only
 inclusion must remain strict C99 and must not expose `json-c`.
+
+Modules must communicate only through public APIs declared by the owning
+module. Do not call another module's private or static implementation helpers,
+inspect or modify its private structures, or free its opaque objects directly.
+Private helpers belong to one module and remain invisible across module
+boundaries, even when the aggregate translation unit makes them visible to the
+compiler.

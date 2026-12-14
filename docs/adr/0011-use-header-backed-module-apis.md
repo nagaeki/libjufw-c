@@ -25,6 +25,12 @@ Module boundaries follow `libjushell-c`, making integration patterns shared
 across the sibling libraries. Moving a module's declarations and
 implementation together avoids private cross-module header files.
 
+Modules interact only through APIs declared in the owning module's public
+header. They do not call another module's private or static implementation
+helpers, inspect private structure fields, or release opaque objects directly.
+This rule applies even though the aggregate translation unit can make private
+declarations visible to the compiler.
+
 The implementation macro may be defined in only one translation unit.
 Selected-module header-only use requires defining the implementation macros
 for its dependencies. This supersedes ADR-0005's deferment of header-only

@@ -19,6 +19,12 @@ before `<jufw/plan.h>` for the planning module. Define implementation macros
 in exactly one translation unit. The compiled library does this through
 `src/jufw_impl.c`.
 
+Module implementations communicate only through public APIs declared by the
+owning module. They must not call private helpers from another module, inspect
+its private structures, or free its opaque objects directly. This boundary
+still applies when every module is compiled through the aggregate
+`JUFW_IMPLEMENTATION` translation unit.
+
 `jufw_plan_render_json()` and `jufw_error_render_json()` return
 library-allocated, NUL-terminated JSON strings. Release them with
 `jufw_string_dispose()`.

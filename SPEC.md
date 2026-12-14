@@ -468,6 +468,10 @@ opaque or backend-specific representation for unsupported rules are preferred.
 - CMake and pkg-config package metadata.
 - Header-only Consumers may compile selected module implementations with their
   explicit dependency closure, or compile the aggregate implementation.
+- Module implementations may depend only on APIs declared in the owning
+  module's public header. Cross-module calls must not use private or static
+  implementation helpers, inspect private structure layout, or release opaque
+  objects without the owning module's public release API.
 - Exact component headers and function names are implementation decisions.
 
 ### ABI
@@ -569,6 +573,7 @@ both flavors where available.
 
 - Compile every public header independently as C99.
 - Compile module implementation guards and the aggregate header-only path.
+- Check that module interactions use only APIs declared by the owning module.
 - Confirm declaration-only headers do not expose or include `json-c`.
 - Link through CMake and pkg-config.
 - Test shared and optional static consumers.
