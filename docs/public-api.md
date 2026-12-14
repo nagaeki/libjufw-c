@@ -53,22 +53,22 @@ The initial plan schema is:
 
 ```json
 {
-  "format_version": 1,
-  "backend": {
-    "name": "iptables",
-    "flavor": "legacy",
-    "version": "1.8.9"
-  },
-  "change": true,
-  "insert_position": 1,
-  "diagnostics": [],
-  "commands": [
-    {
-      "executable": "iptables-restore",
-      "arguments": ["--noflush"],
-      "stdin": "*filter\n..."
-    }
-  ]
+    "format_version": 1,
+    "backend": {
+        "name": "iptables",
+        "flavor": "legacy",
+        "version": "1.8.9"
+    },
+    "change": true,
+    "insert_position": 1,
+    "diagnostics": [],
+    "commands": [
+        {
+            "executable": "iptables-restore",
+            "arguments": ["--noflush"],
+            "stdin": "*filter\n..."
+        }
+    ]
 }
 ```
 
@@ -82,13 +82,13 @@ Errors render with a versioned envelope and stable machine-readable code:
 
 ```json
 {
-  "format_version": 1,
-  "error": {
-    "code": "invalid_json",
-    "status": 2,
-    "message": "configuration is not exactly one valid JSON value",
-    "location": "configuration"
-  }
+    "format_version": 1,
+    "error": {
+        "code": "invalid_json",
+        "status": 2,
+        "message": "configuration is not exactly one valid JSON value",
+        "location": "configuration"
+    }
 }
 ```
 

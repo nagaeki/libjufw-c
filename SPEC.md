@@ -138,11 +138,11 @@ Configuration input is a versioned object:
 
 ```json
 {
-  "format_version": 1,
-  "metadata": {
-    "insert-position": 1
-  },
-  "configuration": {}
+    "format_version": 1,
+    "metadata": {
+        "insert-position": 1
+    },
+    "configuration": {}
 }
 ```
 
@@ -191,60 +191,60 @@ This is the normative Version 1 shape:
 
 ```json
 {
-  "format_version": 1,
-  "metadata": {
-    "insert-position": 1
-  },
-  "configuration": {
-    "firewall": {
-      "family": {
-        "inet": {
-          "filter": [
-            {
-              "name": "edge-in",
-              "term": [
-                {
-                  "name": "allow-ssh",
-                  "from": {
-                    "protocol": "tcp",
-                    "destination-port": 22
-                  },
-                  "then": {
-                    "accept": true
-                  }
-                },
-                {
-                  "name": "reject-other-traffic",
-                  "then": {
-                    "reject": true
-                  }
-                }
-              ]
-            }
-          ]
-        }
-      }
+    "format_version": 1,
+    "metadata": {
+        "insert-position": 1
     },
-    "interfaces": {
-      "interface": [
-        {
-          "name": "eth0",
-          "unit": [
-            {
-              "name": "0",
-              "family": {
+    "configuration": {
+        "firewall": {
+            "family": {
                 "inet": {
-                  "filter": {
-                    "input": "edge-in"
-                  }
+                    "filter": [
+                        {
+                            "name": "edge-in",
+                            "term": [
+                                {
+                                    "name": "allow-ssh",
+                                    "from": {
+                                        "protocol": "tcp",
+                                        "destination-port": 22
+                                    },
+                                    "then": {
+                                        "accept": true
+                                    }
+                                },
+                                {
+                                    "name": "reject-other-traffic",
+                                    "then": {
+                                        "reject": true
+                                    }
+                                }
+                            ]
+                        }
+                    ]
                 }
-              }
             }
-          ]
+        },
+        "interfaces": {
+            "interface": [
+                {
+                    "name": "eth0",
+                    "unit": [
+                        {
+                            "name": "0",
+                            "family": {
+                                "inet": {
+                                    "filter": {
+                                        "input": "edge-in"
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
         }
-      ]
     }
-  }
 }
 ```
 
