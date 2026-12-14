@@ -2,7 +2,7 @@
 
 ## Status
 
-- Design status: Version 1 baseline defined; implementation not started
+- Design status: Version 1 baseline defined; issue 1 implementation started
 - Primary language: C99
 - Primary production platform: Linux
 - Deliverable: reusable, in-process C library
@@ -62,7 +62,6 @@ transport, host access, command execution, or transaction recovery.
 - Native nftables translation in Version 1.
 - Multiple source prefixes, destination prefixes, ports, or protocols in one
   term.
-- Header-only distribution in Version 1.
 - A required command-line executable.
 - State migrations between incompatible JSON formats.
 - Licensing and public release decisions.
@@ -457,10 +456,18 @@ opaque or backend-specific representation for unsupported rules are preferred.
 
 - C99 declarations and implementation.
 - Public umbrella header under `<jufw/...>`.
+- One header per public module, containing declarations followed by guarded
+  implementation under `JUFW_<MODULE>_IMPLEMENTATION` or aggregate
+  `JUFW_IMPLEMENTATION`.
+- No conventional module `.c`/`.h` pairs or separate private implementation
+  files.
+- One aggregate implementation translation unit for the normal compiled
+  library.
 - Shared library with ABI major version 1.
 - Optional static archive.
 - CMake and pkg-config package metadata.
-- Header-only implementation modes deferred.
+- Header-only Consumers may compile selected module implementations with their
+  explicit dependency closure, or compile the aggregate implementation.
 - Exact component headers and function names are implementation decisions.
 
 ### ABI
@@ -561,6 +568,7 @@ both flavors where available.
 ### ABI and Packaging
 
 - Compile every public header independently as C99.
+- Compile module implementation guards and the aggregate header-only path.
 - Confirm declaration-only headers do not expose or include `json-c`.
 - Link through CMake and pkg-config.
 - Test shared and optional static consumers.

@@ -16,5 +16,7 @@ public ABI.
 ## Consequences
 
 JSON parsing and ownership stay inside the library, while Consumers still use
-the library in-process. Header-only implementation modes are deferred until the
-public API stabilizes.
+the library in-process.
+
+The later module-layout decision in ADR-0011 supersedes the header-only
+deferment while retaining opaque library-owned JSON boundaries.

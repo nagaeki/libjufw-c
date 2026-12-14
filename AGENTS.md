@@ -11,3 +11,16 @@ The five canonical triage roles use the same-name GitHub labels. See `docs/agent
 ### Domain docs
 
 Single-context domain documentation uses a root `GLOSSARY.md` and `docs/adr/`. See `docs/agents/domain.md`.
+
+### Module layout
+
+Each module is one public header under `include/jufw/`. Put its declarations
+first, followed by an implementation block guarded by its own
+`JUFW_<MODULE>_IMPLEMENTATION` macro or the aggregate `JUFW_IMPLEMENTATION`
+macro. Do not create conventional module `.c`/`.h` pairs or separate private
+implementation files.
+
+The compiled library uses one aggregate translation unit,
+`src/jufw_impl.c`, which defines `JUFW_IMPLEMENTATION` and includes the umbrella
+header. `<jufw/jufw.h>` includes the component headers. Declaration-only
+inclusion must remain strict C99 and must not expose `json-c`.
